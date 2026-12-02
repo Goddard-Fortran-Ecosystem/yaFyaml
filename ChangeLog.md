@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Work around a gfortran 16.1 bug that could corrupt error messages, by building with `-mstringop-strategy=libcall` on x86
 
+### Changed
+
+- CI now uses the shared reusable workflows in [ci-workflows](https://github.com/Goddard-Fortran-Ecosystem/ci-workflows) (gfortran 14/15/16 on Ubuntu 24.04 and macOS 15/26, ifx 2025.3, Nvidia build-only, LLVM Flang 23, Windows gfortran/ifx). Removed the now-unused `tools/` CI scripts.
+
 ## [1.7.3] - 2026-11-10
 
 ### Added

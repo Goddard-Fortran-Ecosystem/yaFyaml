@@ -5,6 +5,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-03
+
+### Removed support
+
+- The support window is now gfortran 14, 15 and 16 and the 3 most
+  recent yearly ifx releases (2024, 2025, 2026); see README.md
+  "Supported compilers".  The policy is shared with gFTL.
+- gfortran 12 and older: configure now fails.  gfortran 13 configures with a
+  warning and will be dropped in the next release.  Use
+  `-DYAFYAML_ALLOW_UNSUPPORTED_COMPILER=ON` to configure anyway.
+- ifort: configure now fails; use ifx.
+
 ### Fixed
 
 - Work around a gfortran 16.1 bug that could corrupt error messages, by building with `-mstringop-strategy=libcall` on x86

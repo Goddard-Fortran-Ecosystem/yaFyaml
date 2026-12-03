@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project (YAFYAML
-  VERSION 1.7.3
+  VERSION 1.8.0
   LANGUAGES Fortran)
 
 # Most users of this software do not (should not?) have permissions to
@@ -17,6 +17,10 @@ include(${CMAKE_Fortran_COMPILER_ID} RESULT_VARIABLE found)
 if(NOT found)
   message( FATAL_ERROR "Unrecognized Fortran compiler. Please use ifort, gfortran, NAG, PGI, or XL.")
 endif()
+
+# Explicit path: as a subproject, CMAKE_MODULE_PATH may find a parent project's CompilerSupport.cmake first.
+include(${PROJECT_SOURCE_DIR}/cmake/CompilerSupport.cmake)
+yafyaml_check_compiler_support()
 
 if (WIN32)
   add_compile_definitions(_WIN32)

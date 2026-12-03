@@ -7,6 +7,8 @@ set(cpp "-cpp")
 
 # gfortran 16.1 at -O0 can silently skip string copies of certain lengths
 # (32 or 64 bytes, depending on -mtune).  Copying via library calls avoids it.
+# Remove once gfortran 16.1 no longer needs to be supported:
+# https://github.com/Goddard-Fortran-Ecosystem/yaFyaml/issues/102
 set(string_copy "")
 if (CMAKE_Fortran_COMPILER_VERSION VERSION_GREATER_EQUAL 16.1
     AND CMAKE_Fortran_COMPILER_VERSION VERSION_LESS 16.2)

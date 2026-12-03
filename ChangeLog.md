@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Work around a gfortran 16.1 bug that could corrupt error messages, by building with `-mstringop-strategy=libcall` on x86
+
 ## [1.7.3] - 2026-11-10
 
 ### Added

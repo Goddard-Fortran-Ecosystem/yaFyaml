@@ -5,6 +5,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `cmake/LFortran.cmake` with initial compiler flags for LFortran.
+
+### Changed
+
+- Add temporary LFortran workarounds in `src/Nodes/MappingNode_implementation.F90` (lfortran/lfortran#18947) and `src/Lexer.F90` (lfortran/lfortran#20131).
+
 ## [1.8.0] - 2026-12-03
 
 ### Removed support

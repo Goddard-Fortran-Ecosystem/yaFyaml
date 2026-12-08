@@ -149,6 +149,8 @@ contains
       use fy_Sequence
       use fy_IntNode
       use fy_StringNode
+      ! shortcut: LFortran #18947 local `use fy_Sequence` hides host-associated operator(/=) from fy_Mapping; remove once fixed
+      use fy_Mapping, only: operator(/=)
       type(Mapping), target, intent(out) :: to
       type(Mapping), target, intent(in) :: from
       integer, optional, intent(out) :: rc

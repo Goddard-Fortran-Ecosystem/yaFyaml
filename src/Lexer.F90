@@ -808,7 +808,7 @@ contains
     character(:), allocatable :: breaks
     integer :: n
     character :: ch
-    character(:), allocatable :: pfix, piece
+    character(:), allocatable :: pfix
     
     chunks = ''
     n = 0
@@ -837,9 +837,7 @@ contains
           if (this%peek() == ' ') then
              call this%forward()
           else
-             ! shortcut: lfortran/lfortran#20131, remove temporary once string concat evaluates RHS function once
-             piece = this%scan_line_break()
-             breaks = breaks // piece
+             breaks = breaks // this%scan_line_break()
              pfix = this%prefix(3)
              if ( &
                   & (pfix == '---' .or. pfix == '...') .and. &
@@ -885,19 +883,15 @@ contains
     class(KeywordEnforcer), optional, intent(in) :: unusable
     integer, optional, intent(out) :: rc
 
-    character(:), allocatable :: chunks, piece
+    character(:), allocatable :: chunks
     integer :: status
     
     chunks = ''
     call this%forward()
-    ! shortcut: lfortran/lfortran#20131, remove temporary once string concat evaluates RHS function once
-    piece = this%scan_flow_scalar_non_spaces(style, __RC__)
-    chunks = chunks // piece
+    chunks = chunks // this%scan_flow_scalar_non_spaces(style, __RC__)
     do while (this%peek() /= style)
-       piece = this%scan_flow_scalar_spaces(style)
-       chunks = chunks // piece
-       piece = this%scan_flow_scalar_non_spaces(style)
-       chunks = chunks // piece
+       chunks = chunks // this%scan_flow_scalar_spaces(style)
+       chunks = chunks // this%scan_flow_scalar_non_spaces(style)
     end do
     call this%forward()
 
@@ -961,7 +955,7 @@ contains
     class(KeywordEnforcer), optional, intent(in) :: unusable
     integer, optional, intent(out) :: rc
 
-    character(:), allocatable :: pfix, piece
+    character(:), allocatable :: pfix
     
     text = ''
     do
@@ -973,9 +967,7 @@ contains
           call this%forward()
        end do
        if (scan(this%peek(), CR//NL) > 0) then
-          ! shortcut: lfortran/lfortran#20131, remove temporary once string concat evaluates RHS function once
-          piece = this%scan_line_break()
-          text = text // piece
+          text = text // this%scan_line_break()
        else
           __RETURN__(YAFYAML_SUCCESS)
           return
@@ -1027,9 +1019,7 @@ contains
 !!$             ...
           elseif (scan(ch, CR//NL) > 0) then
              line_break = this%scan_line_break() ! updates internal state, but disregard output value
-             ! shortcut: lfortran/lfortran#20131, remove temporary once string concat evaluates RHS function once
-             line_break = this%scan_flow_scalar_breaks(style)
-             text = text // line_break
+             text = text // this%scan_flow_scalar_breaks(style)
           else
              __FAIL__(YAFYAML_UNKNOWN_ESCAPE_CHARACTER_IN_DOUBLE_QUOTED_SCALAR)
           end if

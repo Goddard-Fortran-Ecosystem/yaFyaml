@@ -1,4 +1,3 @@
-#define HERE if(depth == 1) print*,__FILE__,__LINE__,depth
 #ifdef __GFORTRAN__
 #  define _KEY key_wrap%node
 #  define _VALUE value_wrap%node
@@ -274,9 +273,7 @@ contains
       type(Sequence), pointer :: subseq
       type(Mapping), pointer :: submap
 
-      integer :: depth = 0
       integer :: counter
-      depth = depth + 1
 
       expect_another = .false.
 
@@ -351,7 +348,6 @@ contains
       end do
       __RETURN__(YAFYAML_SUCCESS)
       __UNUSED_DUMMY__(unusable)
-!!$      depth = depth - 1
 
    end subroutine process_sequence
 
@@ -362,9 +358,6 @@ contains
       type(Mapping), target, intent(inout):: map
       class(KeywordEnforcer), optional, intent(in) :: unusable
       integer, optional, intent(out) :: rc
-
-!!$      integer :: depth = 0
-!!$      depth = depth + 1
 
       do
          associate (token => lexr%get_token())
@@ -388,7 +381,6 @@ contains
       __RETURN__(YAFYAML_SUCCESS)
       __UNUSED_DUMMY__(unusable)
 
-!!$      depth = depth - 1
    end subroutine process_mapping
 
    recursive subroutine process_map_entry(this, lexr, map, unusable, rc)
@@ -422,10 +414,6 @@ contains
       class(YAML_Node), allocatable :: value
 #endif
       
-!!$      integer :: depth = 0
-!!$      depth = depth + 1
-
-
       associate (token => lexr%get_token())
 
 !#        _KEY = get_key(this, token, key_str,rc=rc)
@@ -506,10 +494,6 @@ contains
       __RETURN__(YAFYAML_SUCCESS)
       __UNUSED_DUMMY__(unusable)
 
-!!$      depth = depth - 1
-      
-!!$      depth = depth - 1
-
    contains
 
       recursive subroutine merge(m1, m2)
@@ -567,9 +551,6 @@ contains
       type(mapping), pointer :: map
       type(sequence), pointer :: seq
 
-!!$      integer, save :: depth =0
-!!$      depth = depth + 1
-
       select type(token)
       type is (ScalarToken)
          value = this%interpret(token)
@@ -587,7 +568,6 @@ contains
       __RETURN__(YAFYAML_SUCCESS)
       __UNUSED_DUMMY__(unusable)
 
-!!$      depth = depth - 1
    end subroutine process_value
 
 

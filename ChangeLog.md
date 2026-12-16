@@ -5,6 +5,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `cmake/LFortran.cmake` with initial compiler flags for LFortran.
+- Enable LFortran CI in `.github/workflows/main.yml`.
+
+### Removed
+
+- Remove unused debug `HERE` macro and implicit-`save` `depth` variable from `src/Parser.F90`.
+
 ## [1.8.0] - 2026-12-03
 
 ### Removed support

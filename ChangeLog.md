@@ -5,10 +5,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-16
+
 ### Added
 
 - Add `cmake/LFortran.cmake` with initial compiler flags for LFortran.
 - Enable LFortran CI in `.github/workflows/main.yml`.
+
+### Changed
+
+- Point unrecognized Fortran compiler error message to `README.md`.
 
 ### Removed
 

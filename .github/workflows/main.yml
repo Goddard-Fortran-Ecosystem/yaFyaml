@@ -22,3 +22,4 @@ jobs:
     with:
       gfe-deps: "gFTL gFTL-shared fArgParse pFUnit"
       nvidia: true
+      lfortran: true
